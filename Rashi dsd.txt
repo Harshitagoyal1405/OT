@@ -1,0 +1,207 @@
+module Ass_1(a, b, c, d, f); 
+input a, b, c, d; 
+output f; 
+wire p, q, r, s; 
+and(p, a, b); 
+not(q, p); 
+not(r, c); 
+and(s, r, d); 
+or(f, q, s); 
+endmodule 
+
+-------------------------------1-------------------------------------------------
+ 
+module Ass_2(10,11,12,13,s1,s2,y); 
+    input 10; 
+    input 11; 
+    input 12; 
+    input 13; 
+    input s1; 
+    input s2; 
+    output y; 
+    wire d1,d2,d3,d4,d5,d6; 
+ 
+    not (d5,s1),(d6,s2); 
+    and (d1,d5,d6,10),(d2,10,s2),(d3,s1,d6,12),(d4,s1,s2,13); 
+    or (y,d1,d2,d3,d4); 
+endmodule 
+
+
+ 
+module testbench2(); 
+ 
+    reg 10, 11, 12, 13, s1, s2; 
+    wire y; 
+ 
+    ass_2(10, 11, 12, 13, s1, s2, y); 
+ 
+    initial begin 
+        10 = 0; 
+        11 = 1; 
+        12 = 0; 
+        13 = 1; 
+        s1 = 0; 
+        s2 = 0; 
+        #100 
+ 	s1 = 0; 
+        s2 = 1; 
+        #100 
+        s1 = 1; 
+        s2 = 0; 
+        #100 
+        s1 = 1; 
+        s2 = 1; 
+        #100 
+        $finish; 
+    end 
+endmodule 
+
+------------------------2----------------------------------
+
+FULL ADDER CODE: 
+module Ass_3( 
+    input a, 
+    input b, 
+    input cin, 
+    output s, 
+    output c 
+    ); 
+assign s=a^b^cin; 
+assign c=a&b|cin&(a^b); 
+endmodule 
+ 
+The code-: 
+ 
+module Ass_3_carry_adder( 
+    input[3:0] a,b, 
+    input cin, 
+    output c3, 
+    output [3:0]s 
+    ); 
+    wire c0,c1,c2; 
+    eko1 fa0(a[0], b[0], cin, s0, c0); 
+    eko1 fa1(a[1], b[1], c0, s1, c1); 
+    eko1 fa2(a[2], b[2], c1, s2, c2); 
+    eko1 fa3(a[3], b[3], c2, s3, c3); 
+endmodule 
+ 
+The testbench: 
+ 
+module testbench_Ass_3(); 
+reg [3:0] a,b; 
+reg cin; 
+wire [3:0] s; 
+wire c3; 
+Ass_3_carry_adder rca(a,b,cin,c3,s); 
+initial begin 
+a= 4'b0011; 
+b= 4'b1101; 
+cin=0; 
+#10; 
+a=4'b1010; 
+b=4'b1010; 
+#10; 
+$finish; 
+end 
+endmodule
+
+
+---------------------------------3--------------------
+
+ 
+module Ass_4( 
+    input [3:0]A, 
+    input [3:0]B, 
+    input [2:0]S, 
+    output reg [3:0]Y 
+    ); 
+    always @(A,B,S) 
+    begin 
+    case(S) 
+    3'b000:Y=A+B; 
+    3'b001:Y=A-B; 
+    3'b010:Y=A&B; 
+    3'b011:Y=A|B; 
+    3'b100:Y=~A; 
+    3'b101:Y=~(A&B); 
+    3'b110:Y=~(A|B); 
+    3'b111:Y=A^B; 
+    default: Y=4'b0000; 
+    endcase 
+    end                             
+endmodule 
+ 
+Testbench: 
+ 
+module testbench4(); 
+reg [3:0]A,B; 
+reg[2:0]S; 
+wire [3:0]Y; 
+taco tb1(A,B,S,Y); 
+initial begin 
+    A=4'b1011; 
+    B=4'b0110; 
+    S=3'b000; 
+    #10; 
+    S=3'b001; 
+    #10; 
+    S=3'b010; 
+    #10; 
+    S=3'b011; 
+    #10; 
+    S=3'b100; 
+    #10; 
+    S=3'b101; 
+    #10; 
+    S=3'b110; 
+    #10; 
+    S=3'b111; 
+    #10; 
+    $finish; 
+end 
+endmodule
+
+-----------------------------4------------------------------
+
+
+module Ass_5( 
+    input [3:0]A, 
+    input [3:0]B, 
+    input [2:0]S, 
+    output reg [3:0]Y 
+    ); 
+    always @(A,B,S) 
+    begin 
+    case(S) 
+    3'b000:Y=A+B; 
+    3'b001:Y=A-B; 
+    3'b010:Y=A&B; 
+    3'b011:Y=A|B; 
+    3'b100:Y=~A; 
+    3'b101:Y=~(A&B); 
+    3'b110:Y=~(A|B); 
+    3'b111:Y=A^B; 
+    default: Y=4'b0000; 
+    endcase 
+    end                             
+endmodule 
+ 
+CONSTRAINTS FILE CODE: 
+# On-board Slide Switches 
+set_property -dict {PACKAGE_PIN K1 IOSTANDARD LVCMOS33} [get_ports {A[0]}] 
+set_property -dict {PACKAGE_PIN K2 IOSTANDARD LVCMOS33} [get_ports {A[1]}] 
+set_property -dict {PACKAGE_PIN L1 IOSTANDARD LVCMOS33} [get_ports {A[2]}] 
+set_property -dict {PACKAGE_PIN M1 IOSTANDARD LVCMOS33} [get_ports {A[3]}] 
+set_property -dict {PACKAGE_PIN M2 IOSTANDARD LVCMOS33} [get_ports {B[0]}] 
+set_property -dict {PACKAGE_PIN N1 IOSTANDARD LVCMOS33} [get_ports {B[1]}] 
+set_property -dict {PACKAGE_PIN N2 IOSTANDARD LVCMOS33} [get_ports {B[2]}] 
+set_property -dict {PACKAGE_PIN P1 IOSTANDARD LVCMOS33} [get_ports {B[3]}] 
+set_property -dict {PACKAGE_PIN P2 IOSTANDARD LVCMOS33} [get_ports {S[0]}] 
+set_property -dict {PACKAGE_PIN R1 IOSTANDARD LVCMOS33} [get_ports {S[1]}] 
+set_property -dict {PACKAGE_PIN R2 IOSTANDARD LVCMOS33} [get_ports {S[2]}] 
+# On-board LEDs 
+set_property -dict {PACKAGE_PIN E1 IOSTANDARD LVCMOS33} [get_ports {Y[0]}] 
+set_property -dict {PACKAGE_PIN F2 IOSTANDARD LVCMOS33} [get_ports {Y[1]}] 
+set_property -dict {PACKAGE_PIN F1 IOSTANDARD LVCMOS33} [get_ports {Y[2]}] 
+set_property -dict {PACKAGE_PIN G2 IOSTANDARD LVCMOS33} [get_ports {Y[3]}]
+
